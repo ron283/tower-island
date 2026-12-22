@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker for Tower Island: game files + /api (friends board, cloud save)
+  "name": "tower-island",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tower-island-db", "database_id": "e50af158-e851-44dc-89c0-967665e2752b" }
+  ]
+}

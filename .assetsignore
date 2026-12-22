@@ -1,0 +1,14 @@
+.git
+node_modules
+functions
+lib
+netlify
+backup
+worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+netlify.toml
+README.md
+README_טבלת_חברים.txt
+.assetsignore
