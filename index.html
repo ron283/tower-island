@@ -1497,7 +1497,7 @@ function featGate(){try{ktwUpd()}catch(e){}let n=0;try{n=nextLevel()}catch(e){}c
   try{localStorage.setItem('di_fseen',JSON.stringify(seen))}catch(e){}
   try{const p=document.getElementById('bshop').parentElement,vis=[...p.children].filter(e=>!e.classList.contains('fg')).length;p.style.gridTemplateColumns='';p.style.width='';void vis}catch(e){}
   if(fresh.length){setTimeout(()=>{if(state!=='menu')return;banner('✨ '+TL('נפתח חדש!','New unlocked!'),fresh.map(k=>TL(FGN[k][0],FGN[k][1])).join(' · '),2.4);fresh.forEach(k=>{const e=document.getElementById(k);if(e){e.classList.add('fgnew');setTimeout(()=>e.classList.remove('fgnew'),6000)}})},700)}}
-function toMenu(){setTimeout(featGate,0);try{updMysBtn()}catch(e){}B=null;state='menu';mk.fall=0;mk.key='';mk.jt=1;pickBg();show('menu');$('score').classList.add('hidden');cur=null;debris=[];cam=0;resize();
+function toMenu(){setTimeout(featGate,0);try{$('coins').textContent=coins}catch(e){}try{updMysBtn()}catch(e){}B=null;state='menu';mk.fall=0;mk.key='';mk.jt=1;pickBg();show('menu');$('score').classList.add('hidden');cur=null;debris=[];cam=0;resize();
   {const n=nextLevel();$('mplay').textContent='שלב '+(n+1)+' · '+WORLDS[Math.floor(n/10)].n}$('mstars').textContent='★ '+totalStars()+' / '+NL*3;{const q=dailyState(),left=3+(q.extra||0)-q.tries;$('bdaily').classList.toggle('dot',left>0&&!q.best);$('mdaily').textContent='#'+q.day+' · '+(q.best?'שיא היום: '+q.best+' · ':'')+(left>0?'נותרו '+left+' ניסיונות':'נגמרו הניסיונות להיום')}$('bach').textContent='🏅 הישגים '+Object.keys(ach).length+'/'+ACH.length;$('mbest').textContent='שיא: '+best;$('coins').textContent=coins;dailyCheck()}
 
 let TSR=null;
@@ -2962,10 +2962,10 @@ function openScr(){xOpen('scr','🎟️ כרטיס גירוד');scr=null;$('xb')
 function updScrBtn(){const b=$('xact');if(scr&&!scr.done){b.classList.add('hidden');return}b.classList.remove('hidden');b.textContent=scrFree()?'קבל כרטיס בחינם!':scrExtra<2?'▶ פרסומת לכרטיס נוסף':'נגמרו הכרטיסים להיום';b.disabled=!scrFree()&&scrExtra>=2}
 function scrStart(){const go=()=>{let r=Math.random()*100,i=0;while(r>SCW[i]){r-=SCW[i];i++}
     const v=SCP[i],o2=SCP.filter(x=>x!==v),oth=o2.concat(o2).sort(()=>Math.random()-.5).slice(0,6),cells=[v,v,v,...oth].sort(()=>Math.random()-.5);
-    scr={v,cells,got:0,done:false};coins+=v;save();$('coins').textContent=coins;$('xres').textContent='';
+    scr={v,cells,got:0,done:false};coins+=v;save();$('xres').textContent=TL('גרד את כל 9 המשבצות','Scratch all 9 squares');
     const XP=[.238,.499,.759],YP=[.31,.5,.688];$('xb').innerHTML=ENV.scard?'<div class="scard" style="background-image:url('+ENV.scard.src+')"><b class="sct">'+TL('מצא 3 זהים','Find 3 the same')+'</b>'+cells.map((c,k)=>'<button class="xc xs" data-k="'+k+'" style="left:'+XP[k%3]*100+'%;top:'+YP[Math.floor(k/3)]*100+'%"></button>').join('')+'<b class="scb" id="scb"></b></div>':'<div class="xg">'+cells.map((c,k)=>'<button class="xc" data-k="'+k+'">✨</button>').join('')+'</div>';
     $('xb').querySelectorAll('.xc').forEach(b=>b.onclick=()=>{if(b.classList.contains('on')||!scr)return;b.classList.add('on');if(scr.cells[+b.dataset.k]===scr.v)b.classList.add('w');b.innerHTML=scr.cells[+b.dataset.k]+'<small>🪙</small>';tone(600+scr.got*80,.08,'triangle',.08);
-      if(++scr.got===9){scr.done=true;$('xres').textContent='🎉 3 זהים! +'+scr.v+' מטבעות';xFx(scr.v>=80);updScrBtn()}});updScrBtn();updSide2()};
+      if(++scr.got===9){scr.done=true;$('xres').textContent='🎉 3 זהים! +'+scr.v+' מטבעות';$('coins').textContent=coins;try{banner('🪙 +'+scr.v,TL('המטבעות נוספו לקופה','Coins added'),1.8)}catch(_){}xFx(scr.v>=80);updScrBtn()}});updScrBtn();updSide2()};
   if(scr&&!scr.done)return;
   if(scrFree()){scrDay=dayKey();save();go()}else if(scrExtra<2)watchAd(()=>{scrExtra++;state='xv';show('xv');go()})}
 $('bscr').onclick=openScr;
