@@ -30,6 +30,7 @@ button{font:inherit;cursor:pointer;border:0}
 .tb button b{border-color:#e8b230!important}
 #bmys{background:linear-gradient(#2a1a6a,#140c3a)!important;border:2px solid #c49bff!important;box-shadow:0 4px 0 #0a0620!important;color:#e9dcff!important}
 #bcld{background:linear-gradient(#3a2a08,#1a1204)!important;border:2px solid #e8b230!important;box-shadow:0 4px 0 #0a0620!important;color:#fff1c0!important}#bcld.lock{background:linear-gradient(#1a1d36,#0c0e22)!important;border-color:#6a6f9a!important;color:#b8bce0!important}
+#onear{margin:6px auto 2px;width:88%}#onear .nbar{position:relative;height:16px;border-radius:9px;background:rgba(80,50,20,.18);box-shadow:inset 0 2px 3px rgba(0,0,0,.2);overflow:visible}#onear .nbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb02e,#ff6a2b);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}#onear .nbar em{position:absolute;top:-4px;width:3px;height:24px;margin-inline-start:-1px;background:#2b7bd6;border-radius:2px}#onear .ntx{margin-top:6px;font-weight:900;font-size:17px;color:#7a4a1a}#onear .ntx.hot{color:#e0471a;animation:npop .6s ease-out}#onear .nfree{margin-top:4px;font-weight:800;font-size:14px;color:#b8860b}@keyframes npop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}#bagain.pulse{animation:bpulse 1s ease-in-out infinite}@keyframes bpulse{50%{transform:scale(1.05)}}
 </style>
 <style>
 /* ===== מפת מסע v5: אי אחד רציף שמחבר את כל העולמות ===== */
@@ -2710,13 +2711,16 @@ function showOver(){
   state='over';show('over');$('score').classList.add('hidden');
   const lvl=mode==='level',dly=mode==='daily';let rec=false;
   if(mode==='climb'){rec=pts>climbBest;if(rec){climbBest=pts;try{localStorage.setItem('di_climb',pts)}catch(e){}}coins+=Math.floor(score/5)}
-  else if(lvl){loseLife();if(streak>0){lostStreak=streak;streak=0;if(streakSaved){streakSaved=0}else{}}}else if(mode==='mys'){}else if(dly){const q=dailyState();rec=pts>q.best;if(rec){coins+=Math.max(1,Math.round((pts-q.best)/40));q.best=pts}}else{rec=pts>best;if(rec)best=pts}save();
+  else if(lvl){if(lv>=3)loseLife();if(streak>0){lostStreak=streak;streak=0;if(streakSaved){streakSaved=0}else{}}}else if(mode==='mys'){}else if(dly){const q=dailyState();rec=pts>q.best;if(rec){coins+=Math.max(1,Math.round((pts-q.best)/40));q.best=pts}}else{rec=pts>best;if(rec)best=pts}save();
   $('otitle').textContent=failWhy==='race'?'🦍 הגורילה הגיעה ראשונה!':failWhy==='sea'?'🌊 הים תפס את קוקו!':failWhy==='miss'?'החטאה':failWhy==='bridgefall'?'🌊 קוקו נפל מהגשר!':failWhy==='short'?'🌊 הגשר קצר מדי!':failWhy==='long'?'💥 הגשר ארוך מדי ונשבר!':failWhy==='collapse'?'המגדל קרס!':failWhy==='time'?'נגמר הזמן!':failWhy==='cuts'?'יותר מדי חיתוכים!':failWhy==='hearts'?'💔 נגמרו הלבבות!':lvl&&score>=C.target*.7?'כמעט!':'המגדל נפל!';
   $('oscore').innerHTML=lvl||mode==='mys'?(score+'<small>/'+C.target+'</small>'):pts.toLocaleString('en');
   $('olbl').textContent=mode==='mys'?C.md.e+' '+C.md.n:lvl?'שלב '+(lv+1)+' · '+goalTxt(C):'נקודות · '+score+' קומות';
   $('orow').innerHTML=mode==='climb'?`<span>שיא: <b>${climbBest}</b></span><span>גובה: <b>${score*3} מ׳</b></span>`:lvl?`<span>⬆ <b>${score}</b> קומות</span><span><span class="heart">❤</span> נותרו: <b>${lives}</b></span>`:`<span>שיא: <b>${best}</b></span><span>מושלמים: <b>${perfects}</b></span>`;
   {const o=lpbSave(),el=$('opb');let t='';if(o>2){if(score>o)t=TL('🏆 שיא חדש בשלב! עלית ב־'+(score-o)+' קומות','🏆 New level best! +'+(score-o)+' floors');else if(score<o)t=TL('חסרו לך '+(o-score)+' קומות לשיא שלך ('+o+')',(o-score)+' floors short of your best ('+o+')');else t=TL('השווית את השיא שלך ('+o+')','You matched your best ('+o+')')}el.textContent=t;el.classList.toggle('hidden',!t)}
-  if(accN)$('orow').insertAdjacentHTML('beforeend','<span>דיוק <b>'+accAvg()+'%</b></span>');
+  if(accN)$('orow').insertAdjacentHTML('beforeend','<span>'+TL('דיוק','Accuracy')+' <b>'+accAvg()+'%</b></span>');
+  {let nb=document.getElementById('onear');if(!nb){nb=document.createElement('div');nb.id='onear';$('olbl').after(nb)}const tg=lvl&&C&&C.target>0?C.target:0,fr=tg?Math.max(0,Math.min(1,score/tg)):0,close=tg&&fr>=.7&&score<tg;nb.style.display=tg?'':'none';
+   if(tg){const left=Math.max(0,tg-score),pbm=Math.max(0,Math.min(1,(+lpbAll()[lv]||0)/tg));nb.innerHTML='<div class="nbar"><i style="width:'+(fr*100).toFixed(1)+'%"></i>'+(pbm>0?'<em style="inset-inline-start:'+(pbm*100).toFixed(1)+'%" title="שיא"></em>':'')+'</div><div class="ntx'+(close?' hot':'')+'">'+(left===1?TL('רק עוד קומה אחת!','Just 1 more floor!'):close?TL('כמעט! עוד '+left+' קומות','So close! '+left+' to go'):TL('עוד '+left+' קומות ליעד',left+' floors to go'))+'</div>'+(lvl&&lv<3?'<div class="nfree">'+TL('💛 שלב אימון – לא איבדת לב','💛 Practice level – no heart lost')+'</div>':'')}
+   $('bagain').textContent=close?TL('🔥 כמעט! עוד ניסיון','🔥 So close! Again'):TL('נסה שוב','Try again');$('bagain').classList.toggle('pulse',!!close);if(close)setTimeout(()=>buzz([30,60,30]),250)}
   $('orec').classList.toggle('hidden',!rec);
   {const sh=lvl&&lostStreak>0;$('ostreak').classList.toggle('hidden',!sh);$('bfrz').classList.toggle('hidden',!sh);if(sh){$('ostreak').innerHTML='הרצף נגמר · <b>'+lostStreak+'</b>';$('bfrz').innerHTML='❄️ הצל את הרצף · '+FRZ+' <i class="coin" style="width:14px;height:14px;font-size:0"></i>'}}
   $('bad').classList.toggle('hidden',mode==='climb'||failWhy==='race'||failWhy==='hearts'||failWhy==='short'||failWhy==='long'||failWhy==='bridgefall'||adUsed||failWhy==='collapse'||(score<3&&failWhy==='fall'));{const gh=gemUsed||(mode==='climb'||failWhy==='race'||failWhy==='hearts'||failWhy==='short'||failWhy==='long'||failWhy==='bridgefall'||failWhy==='collapse'||(score<3&&failWhy==='fall'))||!((inv.rev||0)>0||gems>=3);$('bgem').classList.toggle('hidden',gh);if(!gh)$('bgem').textContent=(inv.rev||0)>0?'💖 עוד הזדמנות (יש לך '+inv.rev+')':'💎 3 · עוד הזדמנות'}
@@ -2724,7 +2728,7 @@ function showOver(){
   $('bshare').classList.toggle('hidden',lvl);$('bback').textContent=lvl?'למפה':mode==='mys'?'לאי':'לתפריט';
   if(dly){const q=dailyState(),left=3+(q.extra||0)-q.tries;$('otitle').textContent='📅 אתגר יומי #'+q.day;$('olbl').textContent='קומות';
     $('orow').innerHTML=`<span>השיא שלך היום: <b>${q.best}</b></span><span>מושלמים: <b>${perfects}</b></span>`;$('bad').classList.add('hidden');
-    $('bagain').textContent=left>0?'נסה שוב (נותרו '+left+')':'▶ פרסומת לניסיון נוסף'}else $('bagain').textContent='נסה שוב';
+    $('bagain').textContent=left>0?'נסה שוב (נותרו '+left+')':'▶ פרסומת לניסיון נוסף'}else if(!lvl)$('bagain').textContent=TL('נסה שוב','Try again');
 }
 let brSkip=0,gemUsed=0,paceS=0;
 function winLevel(){lpbSave();if(mode==='level'&&!brSkip&&!BR&&blocks.length>2&&(lv===0||[2,5,8].includes(lv%10))){brRunStart();return}riskCash(1);$('tut').classList.add('hidden');$('hand').classList.add('hidden');if(tut)endTut();
@@ -3346,6 +3350,14 @@ let ISLBG=null;const WBGC={};function wBg(sy,k,m,cut){const bg=envI(k);if(!bg||!
 const fillBot={bg:'#e6bf78',bgBricks:'#7ccf3a',bgCandy:'#6e5a3c',bgPaper:'#8fd14a',bgZen:'#e6dac4',bgSnow:'#f3f6fa',bgDesert:'#e6b676',bgReef:'#d6b37a',bgNeon:'#2b2742'};const WBGS={bricks:['bgBricks',.912],candy:['bgCandy',.925],paper:['bgPaper',.90],zen:['bgZen',.89],snow:['bgSnow',.81],desert:['bgDesert',.775],reef:['bgReef',.815],neon:['bgNeon',.91],city:['bgNeon',.91]};
 function islBg(sy){const bg=envI('bg');if(!bg||!bg.naturalWidth)return;if(!ISLBG){const c=document.createElement('canvas');c.width=bg.naturalWidth;c.height=Math.round(bg.naturalHeight*.93);const x=c.getContext('2d');x.drawImage(bg,0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.28,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);ISLBG=c}
   const s2=Math.max(W*1.15/ISLBG.width,H*.55/ISLBG.height),w=ISLBG.width*s2,h=ISLBG.height*s2,gy=sy+14,top=gy-h*(.855/.93)+4;if(top>H)return;ctx.drawImage(ISLBG,(W-w)/2,top,w,h)}
+let SEAC=null;function seaFill(y0){if(y0>=H)return;if(!SEAC)SEAC=[30,174,214];
+  const [r,g,b]=SEAC,hh=H-y0,gr=ctx.createLinearGradient(0,y0,0,H);gr.addColorStop(0,`rgb(${r},${g},${b})`);gr.addColorStop(1,`rgb(${r*.35|0},${g*.45|0},${b*.6|0})`);ctx.fillStyle=gr;ctx.fillRect(0,y0,W,hh+2);
+  ctx.save();ctx.beginPath();ctx.rect(0,y0,W,hh+2);ctx.clip();
+  ctx.fillStyle='rgba(255,255,255,.07)';for(let k=0;k<5;k++){const x=((k*W*.27+time*14)%(W*1.4))-W*.2;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x+26,y0);ctx.lineTo(x-40,H);ctx.lineTo(x-80,H);ctx.closePath();ctx.fill()}
+  ctx.lineWidth=2;for(let k=0;k<4;k++){const yy=y0+8+k*hh*.22;ctx.strokeStyle=`rgba(255,255,255,${.28-k*.05})`;ctx.beginPath();for(let x=0;x<=W;x+=10){const v=yy+Math.sin(x*.045+time*(1.6-k*.2)+k*2)*(3-k*.4);x?ctx.lineTo(x,v):ctx.moveTo(x,v)}ctx.stroke()}
+  for(let f=0;f<3;f++){const sp=18+f*9,dir=f%2?-1:1,fx=dir>0?((time*sp+f*170)%(W+120))-60:W+60-((time*sp+f*170)%(W+120)),fy=y0+hh*(.35+.2*f)+Math.sin(time*1.3+f)*4,z=7+f*2;ctx.fillStyle='rgba(6,40,80,.28)';ctx.beginPath();ctx.ellipse(fx,fy,z*1.6,z*.7,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(fx-dir*z*1.4,fy);ctx.lineTo(fx-dir*z*2.4,fy-z*.7);ctx.lineTo(fx-dir*z*2.4,fy+z*.7);ctx.fill()}
+  ctx.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<8;k++){const per=4+k%3,ph=((time+k*1.7)%per)/per,bx=W*((k*.137+.05)%1)+Math.sin(time*2+k)*5,by=H-ph*hh;if(by>y0+4){ctx.beginPath();ctx.arc(bx,by,1.5+k%3,0,7);ctx.fill()}}
+  ctx.restore()}
 function scenery(sy){
   if(curBg==='bricks'){const gy=sy+14;
     const hx=W*.08;ctx.fillStyle='#e63946';ctx.fillRect(hx,gy-60,72,60);ctx.strokeStyle='rgba(120,10,20,.35)';ctx.lineWidth=1.5;for(let r=0;r<5;r++){ctx.beginPath();ctx.moveTo(hx,gy-60+r*12);ctx.lineTo(hx+72,gy-60+r*12);ctx.stroke();for(let k=(r%2?9:0);k<72;k+=18){ctx.beginPath();ctx.moveTo(hx+k,gy-60+r*12);ctx.lineTo(hx+k,gy-48+r*12);ctx.stroke()}}
@@ -3375,7 +3387,7 @@ function scenery(sy){
     if(!(envI('bg')&&envI('bg').naturalWidth>800))palm(cx+BASEW*.68,sy+2);
     ctx.fillStyle='#1eaed6';ctx.beginPath();ctx.moveTo(0,gy);
     for(let x=0;x<=W+20;x+=20)ctx.lineTo(x,gy+Math.sin(x*.03+time*2)*4);ctx.lineTo(W,H+cam+400);ctx.lineTo(0,H+cam+400);ctx.fill();
-    ctx.fillStyle='#1592c4';ctx.fillRect(0,sy+44,W,H);
+    seaFill(sy+30);
     ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();
     for(let x=0;x<=W+20;x+=20)ctx.lineTo(x,sy+26+Math.sin(x*.05-time*2.4)*3);ctx.stroke();return}
   if(curBg==='snow'){
