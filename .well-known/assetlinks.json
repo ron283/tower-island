@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.rsarcadegames.towerisland",
+        "sha256_cert_fingerprints": ["0D:AF:5C:88:F5:59:3C:CD:AC:DE:84:CD:2E:25:AE:51:BC:22:AD:98:AE:A3:11:D6:84:34:F7:61:3E:3D:DE:F4"]
+      }
+    }]
