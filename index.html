@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>מגדל על האי</title>
 <meta name="claude:search" content="משחק טאפ ותזמון בעברית עם מפת שלבים: קומות זזות מצד לצד, והשחקן מקיש כדי להניח כל קומה. 30 שלבים בשלושה עולמות עם סוגי משימות, כוכבים, חיים, בוסטרים, קומות מיוחדות, פרס יומי, חנות סגנונות ומצב אינסופי. Stack tower game with level map, like Candy Crush progression and Fruit Ninja juice.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Suez+One&family=Amatic+SC:wght@700&family=Secular+One&family=Heebo:wght@200;400;700&display=swap" rel="stylesheet">
@@ -1672,7 +1672,7 @@ function flatMap(pe,cw){if(window.__mapCleanup){try{window.__mapCleanup()}catch(
   const c=$('gmc'),x=c.getContext('2d'),NWg=Math.min(WORLDS.length,GMAPS.length),Lg=GIH*NWg;
   const nodeD=i=>Math.floor(i/10)*GIH+(GIH-GPW(Math.floor(i/10))[i%10][1]);
   const st={c,x,s:0,vs:0,drag:null,nodes:[],cw,W:0,H:0,go:null};GL=st;
-  const fit=()=>{const r=pe.getBoundingClientRect(),dpr=Math.min(3,devicePixelRatio||1);st.W=r.width;st.H=r.height;c.width=st.W*dpr;c.height=st.H*dpr;c.style.width=st.W+'px';c.style.height=st.H+'px';x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingQuality='high'};let ro=null;try{ro=new ResizeObserver(()=>{const r=pe.getBoundingClientRect();if(r.width&&(Math.abs(r.width-st.W)>1||Math.abs(r.height-st.H)>1))fit()});ro.observe(pe)}catch(e){}fit();
+  const fit=()=>{const r=pe.getBoundingClientRect(),dpr=Math.min(3,devicePixelRatio||1);st.W=r.width;st.H=r.height;c.width=st.W*dpr;c.height=st.H*dpr;c.style.width=st.W+'px';c.style.height=st.H+'px';x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingQuality='high'};let ro=null;try{ro=new ResizeObserver(()=>{const r=pe.getBoundingClientRect();if(r.width&&(Math.abs(r.width-st.W)>1||Math.abs(r.height-st.H)>1))fit()});ro.observe(pe)}catch(e){}fit();{const rf=()=>{const r=pe.getBoundingClientRect();if(r.width&&(Math.abs(r.width-st.W)>1||Math.abs(r.height-st.H)>1))fit()};addEventListener('resize',rf);try{visualViewport&&visualViewport.addEventListener('resize',rf)}catch(e){}setTimeout(rf,400);setTimeout(rf,1500)}
   const sc=()=>st.W/GIW,base=()=>st.H*.78,clamp=v=>{const k=sc(),lo=(st.H-base())/k,hi=Lg-base()/k;return Math.max(lo,Math.min(hi,v))};
   st.s=clamp(nodeD(cw)-GIH*.12);
   const KO=art2('khero');let SEA=null;const seaBand=()=>{const im=envI('gmap1');if(!im||!im.naturalWidth)return null;const a=110,b=110,cv=document.createElement('canvas');cv.width=GIW;cv.height=a+b;const g=cv.getContext('2d');g.drawImage(im,0,GIH-a,GIW,a,0,0,GIW,a);g.drawImage(im,0,0,GIW,b,0,a,GIW,b);g.globalCompositeOperation='destination-in';const m=g.createLinearGradient(0,0,0,a+b);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(.3,'rgba(0,0,0,1)');m.addColorStop(.7,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,GIW,a+b);return cv};
@@ -4856,5 +4856,6 @@ requestAnimationFrame(loop);
 <style>#savev .card{max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch}#savev h2{margin-bottom:6px!important}#savev #svinfo{font-size:14px}</style>
 <style>html body #tshopb{bottom:calc(128px + env(safe-area-inset-bottom))!important}</style>
 <style>#beamb{position:fixed;right:44px;top:40%;z-index:46;width:62px;height:72px;border-radius:16px;border:3px solid #c98a3c;background:radial-gradient(circle at 50% 30%,#fff1c9,#e6b260 60%,#a8641c);box-shadow:0 4px 0 #5a3412;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;touch-action:none}#beamb.hidden{display:none!important}#beamb img{width:40px;height:40px;object-fit:contain}#beamb i{font-style:normal;font-size:30px}#beamb small{font:900 13px/1 GameFont,Rubik,Arial,sans-serif;color:#4a2608;-webkit-text-stroke:0;letter-spacing:0}#beamb:active{transform:translateY(3px);box-shadow:0 1px 0 #5a3412}</style>
+<style>#map{top:0!important;bottom:0!important;height:100%!important;min-height:100dvh}html,body{min-height:100dvh}</style>
 </body>
 </html>
