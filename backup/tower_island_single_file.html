@@ -2753,7 +2753,7 @@ addEventListener('pointermove',e=>{if(state==='bonus'&&B&&(B.ty===0||B.ty===6)&&
 addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&state==='play'&&cur){e.preventDefault();release()}else if(state==='bonus'&&B&&(B.ty===1||B.ty===2||B.ty===5)&&e.code==='Space'){e.preventDefault();bonusTap(cx,H/2)}});
 const me=()=>{const q=dailyState();return{id:pid||'me',n:pname||'אני',s:totalStars(),b:best,d:q.day,dd:q.best,a:Object.keys(ach).length,t:Date.now()}};
 // ---- online friends board (works when the site has /.netlify/functions/lb; otherwise codes only) ----
-const LB_API=(window.LB_API_URL)||'/.netlify/functions/lb',SV_API='/.netlify/functions/save';let lbOk=null,lbT=0;
+const LB_API=(window.LB_API_URL)||'/api/lb',SV_API='/api/save';let lbOk=null,lbT=0;
 let pkey='';try{pkey=localStorage.getItem('di_pkey')||''}catch(e){}if(!/^[0-9a-f]{24}$/.test(pkey)){pkey=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('di_pkey',pkey)}catch(e){}}
 const onSite=()=>/^https?:/.test(location.protocol);
 function ensurePid(){if(!pid){pid=Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Math.random().toString(36).slice(2,5);save()}return pid}
