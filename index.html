@@ -4,11 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>מגדל על האי</title>
+<script>/* מעבר כתובת: מי שנכנס לקישור הישן עובר לחדש יחד עם ההתקדמות. אם בכתובת החדשה כבר התקדמו יותר, לא נוגעים בה */
+(function(){var L=location,D=document,E=D.documentElement,NEW='https://tower-island-game.pages.dev/',KEY=/^(di_\w+|rs_cnt|rs_off)$/,S;try{S=localStorage;S.length}catch(e){return}
+function all(){var o={},i,k;for(i=0;i<S.length;i++){k=S.key(i);if(KEY.test(k))o[k]=S.getItem(k)}return o}
+function rank(o){try{return JSON.parse(o.di_stars||'[]').reduce(function(a,b){return a+(+b||0)},0)*50+(+o.di_best||0)+(+o.di_coins>0?.5:0)}catch(e){return 0}}
+if(/\.workers\.dev$/.test(L.hostname)){
+  /* אפליקציה מותקנת או קיצור במסך הבית נשארים במקום, כדי שלא תופיע להם שורת כתובת */
+  try{if(D.referrer.indexOf('android-app://')===0||sessionStorage.getItem('rs_src')==='app'||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)return}catch(e){}
+  var gone=0,he=/^(he|iw)/i.test(navigator.language||''),c=D.createElement('div');
+  c.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0a74e0;color:#fff;font:700 22px/1.5 Arial,sans-serif';
+  c.dir=he?'rtl':'ltr';c.textContent=he?'המשחק עבר לכתובת חדשה. מעבירים את ההתקדמות שלך':'The game has a new address. Moving your progress';E.appendChild(c);
+  var stay=function(){if(!gone){gone=1;c.remove()}};
+  fetch(NEW+'manifest.webmanifest',{mode:'no-cors',cache:'no-store'}).then(function(){if(gone)return;gone=1;var o=all(),h='';
+    if(rank(o)>0||o.rs_off)h='#mv='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    L.replace(NEW+L.pathname.slice(1)+L.search+h)}).catch(function(){gone=0;stay()});
+  setTimeout(stay,6000);return}
+if(L.hash.indexOf('#mv=')!==0)return;
+var raw=L.hash.slice(4);history.replaceState(null,'',L.pathname+L.search);
+try{
+  /* מתקבל רק מהכתובת הישנה עצמה, לא מקישור שמישהו הכין */
+  var r=new URL(D.referrer).host,f=2166136261,i;for(i=0;i<r.length;i++)f=Math.imul(f^r.charCodeAt(i),16777619)>>>0;if(f!==2926541429)return;
+  var o=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/'))))),k,was=all();
+  for(k in o)if(!KEY.test(k)||typeof o[k]!=='string')delete o[k];
+  if(o.rs_off)S.setItem('rs_off',o.rs_off);
+  if(rank(o)>rank(was)){if(rank(was)>0)S.setItem('mv_old',JSON.stringify(was));
+    for(k in was)if(!/^rs_/.test(k))S.removeItem(k);
+    for(k in o)S.setItem(k,o[k])}
+}catch(e){}})();
+</script>
 <script>/* ספירה אנונימית: הטלפון יודע לבד אם הוא חדש או חוזר, ושולח רק מונים. בלי מזהה ובלי פרטים */
 (function(){var G='tower',U='https://kiri-slash.pages.dev/api/hit',K='rs_cnt',L=location,W=window,s={},busy=0,src='web',os='pc';
 W.RS={play:function(){},ev:function(){}};
 try{if(/[?&]mine\b/.test(L.search)){localStorage.setItem('rs_off','1');alert('המכשיר הזה לא ייספר')}
-if(!/\.workers\.dev$/.test(L.hostname)||localStorage.getItem('rs_off')||navigator.webdriver)return;
+if(!/\.(workers|pages)\.dev$/.test(L.hostname)||localStorage.getItem('rs_off')||navigator.webdriver)return;
 s=JSON.parse(localStorage.getItem(K)||'null');if(!s){s=localStorage.getItem('di_coins')===null?{}:{f:0};localStorage.setItem(K,JSON.stringify(s))}
 if(document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('rs_src','app');
 src=sessionStorage.getItem('rs_src')||(W.matchMedia&&matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches?'home':'web')}catch(e){return}
