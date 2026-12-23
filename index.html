@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>מגדל על האי</title>
+<script>/* ספירה אנונימית: הטלפון יודע לבד אם הוא חדש או חוזר, ושולח רק מונים. בלי מזהה ובלי פרטים */
+(function(){var G='tower',U='https://kiri.ronshabtay53.workers.dev/api/hit',K='rs_cnt',L=location,W=window,s={},busy=0,src='web',os='pc';
+W.RS={play:function(){},ev:function(){}};
+try{if(/[?&]mine\b/.test(L.search)){localStorage.setItem('rs_off','1');alert('המכשיר הזה לא ייספר')}
+if(!/\.workers\.dev$/.test(L.hostname)||localStorage.getItem('rs_off')||navigator.webdriver)return;
+s=JSON.parse(localStorage.getItem(K)||'null');if(!s){s=localStorage.getItem('di_coins')===null?{}:{f:0};localStorage.setItem(K,JSON.stringify(s))}
+if(document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('rs_src','app');
+src=sessionStorage.getItem('rs_src')||(W.matchMedia&&matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches?'home':'web')}catch(e){return}
+if(/Android/i.test(navigator.userAgent))os='and';else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)os='ios';
+function day(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function add(k){s.q=s.q||{};s.q[k]=(s.q[k]||0)+1;save()}
+function flush(){if(!s.q||!navigator.onLine)return;var b=JSON.stringify({g:G,q:s.q}),ok=false;try{ok=navigator.sendBeacon(U,b)}catch(e){}if(ok){delete s.q;save()}}
+W.RS.play=function(){add('runs');var t=day();if(s.l===t||busy)return;var q={p:1};q['s_'+src]=1;q['o_'+os]=1;
+if(s.f===undefined)q.new=1;if(s.f>0&&t-s.f===1)q.ret1=1;
+busy=1;fetch(U,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({g:G,q:q})}).then(function(){busy=0;if(s.f===undefined)s.f=t;s.l=t;save()},function(){busy=0})};
+W.RS.ev=add;
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});addEventListener('pagehide',flush)})();
+</script>
 <meta name="claude:search" content="משחק טאפ ותזמון בעברית עם מפת שלבים: קומות זזות מצד לצד, והשחקן מקיש כדי להניח כל קומה. 30 שלבים בשלושה עולמות עם סוגי משימות, כוכבים, חיים, בוסטרים, קומות מיוחדות, פרס יומי, חנות סגנונות ומצב אינסופי. Stack tower game with level map, like Candy Crush progression and Fruit Ninja juice.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Suez+One&family=Amatic+SC:wght@700&family=Secular+One&family=Heebo:wght@200;400;700&display=swap" rel="stylesheet">
 <style>@font-face{font-family:GameFont;font-weight:900;font-style:normal;font-display:block;src:url(a/4ff1b90f2a.woff) format('woff')}@font-face{font-family:GameFont;font-weight:800;font-style:normal;font-display:block;src:url(a/303307314b.woff) format('woff')}@font-face{font-family:GameFont;font-weight:700;font-style:normal;font-display:block;src:url(a/e615d4acb9.woff) format('woff')}
@@ -892,6 +911,7 @@ body:not(.ads) #nlad,body:not(.ads) #bdbl,body:not(.ads) #bad,body:not(.ads) #wa
     <div class="frow" style="display:flex;gap:8px"><button class="btn b3" id="bsnd" style="flex:1">🔊 צלילים</button><button class="btn b3" id="bmus" style="flex:1">🎶 מוזיקה</button></div>
     <button class="btn b3" id="bcine" onclick="tsrPlay()">🎬 הסרטון של האיים</button><button class="btn b3" id="blang" onclick="langPick()">🌐 <span class="ntx">Language · שפה · اللغة</span></button>
     <button class="btn b4" id="mclose">סגור</button>
+    <a href="/privacy.html" style="display:block;text-align:center;padding:12px;font-size:15px;color:#2b5d86">פרטיות · Privacy</a>
   </div>
 </div>
 <style>
@@ -2435,7 +2455,7 @@ function spawn(){
   else if(pat!=='slide'&&!seen[pat]){seen[pat]=1;fx.push({k:'tag',s:'חדש: '+PATN[pat],L,t:0,life:1.6})}
 }
 let accS=0,accN=0;const accAvg=()=>accN?Math.round(accS/accN):0;
-function begin(){
+function begin(){if(window.RS)RS.play();
   accS=0;accN=0;
   pbCel=0;LPB=['level','endless','climb','daily','mys'].includes(mode)?(+lpbAll()[mode==='level'?lv:'m_'+mode]||0):0;
   baseY=H*.72;dims();cx=W/2;let bw=Math.round(BASEW*(C?C.wf:1));if(C&&pick.wide)bw=Math.round(Math.min(W*.8,bw*1.3));
