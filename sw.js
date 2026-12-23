@@ -1,5 +1,5 @@
 // Tower Island service worker: works offline after the first visit
-const A='ti-assets';const V='ti-v176';
+const A='ti-assets';const V='ti-v177';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/.netlify/')||u.pathname.startsWith('/api/'))return;
