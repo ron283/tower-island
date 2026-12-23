@@ -12,3 +12,5 @@ netlify.toml
 README.md
 README_טבלת_חברים.txt
 .assetsignore
+pages.sh
+dist
