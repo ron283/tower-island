@@ -2978,7 +2978,7 @@ setInterval(()=>{if(state==='play'&&!tut){if(++playT>=rainAt){playT=0;rainLeft--
 const GP=()=>{const r=Math.random();
   if(r<.55){const v=rI(5,20);return{e:'🪙',t:'+'+v,f:()=>{coins+=v}}}
   if(r<.85){const k=['magnet','slow','magnet','shield','wide'][rI(0,4)];return{e:ITEM[k][0],t:ITEM[k][1],f:()=>{inv[k]++}}}
-  if(r<.95)return{e:'💎',t:'+40',f:()=>{coins+=40}};
+  if(r<.95)return{e:'💎',t:'+2',f:()=>{addGems(2)}};
   return{e:'❤️',t:'+1',f:()=>{syncLives();if(lives<MAXL){lives++;if(lives>=MAXL)lifeT=Date.now()}else coins+=10}}};
 let giftOn=false;
 function giftReset(){$('win').classList.remove('more');$('wmore').classList.remove('hidden');giftOn=true;const w=$('wgift');w.querySelector('.gr').textContent='';w.querySelector('.gl').textContent='🎁 בחר מתנה!';w.querySelectorAll('.gb button').forEach(b=>{b.className='';b.innerHTML='🎁';b.onclick=()=>giftPick(b)})}
