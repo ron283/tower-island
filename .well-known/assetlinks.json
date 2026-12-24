@@ -3,6 +3,9 @@
       "target": {
         "namespace": "android_app",
         "package_name": "com.rsarcadegames.towerisland",
-        "sha256_cert_fingerprints": ["3A:9F:A3:C7:C1:BC:01:8B:47:87:B7:61:DC:66:9E:D7:FA:5C:61:BB:99:1A:8D:FA:65:95:6D:56:DB:40:F1:02"]
+        "sha256_cert_fingerprints": [
+          "32:41:D8:AB:BC:3D:A6:4F:4E:C6:6E:5D:02:5C:C5:C4:AC:29:C5:1E:0A:9B:70:3E:11:BC:89:B6:62:D3:7E:0A",
+          "3A:9F:A3:C7:C1:BC:01:8B:47:87:B7:61:DC:66:9E:D7:FA:5C:61:BB:99:1A:8D:FA:65:95:6D:56:DB:40:F1:02"
+        ]
       }
     }]
